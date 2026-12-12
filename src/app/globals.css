@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  Nona Rangkai design tokens (design.md section 2).
+  Fixed light theme: warm paper background suits an editorial florist, no dark toggle shipped.
+  Core palette: Background / Primary rose / Secondary blush. One accent: sage.
+*/
+:root {
+  --background: #faf8f5;
+  --foreground: #292522;
+  --card: #ffffff;
+  --card-foreground: #292522;
+  --popover: #ffffff;
+  --popover-foreground: #292522;
+  --primary: #7b3f4a;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ddd8;
+  --secondary-foreground: #292522;
+  --muted: #f3eee9;
+  --muted-foreground: #77716d;
+  --accent: #a7a58a;
+  --accent-foreground: #292522;
+  --destructive: #a33a2f;
+  --border: #e8e1dc;
+  /* Input edges carry meaning, so they need 3:1 against the page (non-text contrast). */
+  --input: #8a837e;
+  --ring: #7b3f4a;
+  /* Muted copy on the blush section color: #77716d is only 3.6:1 there. */
+  --muted-on-secondary: #5e5852;
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-strong: var(--muted-on-secondary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.7;
+    font-weight: 400;
+    font-size: 1.0625rem;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 em,
+  h2 em,
+  h3 em {
+    font-style: italic;
+    color: var(--primary);
+    font-weight: 500;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Pointer affordance for every enabled control, set once here (R-39). */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page-wide container (design.md section 8: consistent max-w-7xl). */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+  }
+  /* Product cut-outs ship on white. Multiply drops the white into the panel color. */
+  .photo-blend {
+    mix-blend-mode: multiply;
+  }
+}
+
+/* Scroll reveal (MOTION dial 2): one gentle fade + 20px rise, once per element, to pace the page. */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
