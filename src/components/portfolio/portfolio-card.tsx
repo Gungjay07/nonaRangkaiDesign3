@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getPortfolioCategoryLabel } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import type { PortfolioProject } from "@/types";
 
@@ -13,7 +12,7 @@ type Props = {
 };
 
 export function PortfolioCard({ project, sizes, className, ratio = "aspect-[4/5]", priority }: Props) {
-  const meta = [getPortfolioCategoryLabel(project.category), project.clientName, project.year].filter(Boolean).join(", ");
+  const meta = [project.occasion, project.year].filter(Boolean).join(", ");
   return (
     <article className={cn("group relative", className)}>
       <div className={cn("relative overflow-hidden rounded-md bg-secondary", ratio)}>

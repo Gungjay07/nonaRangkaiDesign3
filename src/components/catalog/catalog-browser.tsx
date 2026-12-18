@@ -16,6 +16,7 @@ export function CatalogBrowser({ products, categories }: Props) {
   const router = useRouter();
   const params = useSearchParams();
   const initial = params.get("kategori");
+  const focusSearch = params.get("cari") === "1";
   const validInitial = categories.some((c) => c.slug === initial) ? (initial as ProductCategory) : "semua";
 
   const [query, setQuery] = useState("");
@@ -48,6 +49,7 @@ export function CatalogBrowser({ products, categories }: Props) {
         category={category}
         onCategoryChange={changeCategory}
         categories={categories}
+        autoFocus={focusSearch}
       />
       <p role="status" className="mt-8 mb-6 text-sm text-muted-foreground">
         {visible.length === 0 ? "Tidak ada rangkaian yang cocok." : `Menampilkan ${visible.length} dari ${products.length} rangkaian`}

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { PageBreadcrumb } from "@/components/shared/breadcrumb";
 import { WhatsAppCTA } from "@/components/shared/whatsapp-cta";
+import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { getCategoryLabel, getProduct, getRelatedProducts, publishedProducts } from "@/data/products";
 import { productMessage } from "@/lib/whatsapp";
 
@@ -84,10 +85,11 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-8 font-display text-3xl">
             {product.price ? `Rp${product.price.toLocaleString("id-ID")}` : "Hubungi kami untuk penawaran"}
           </p>
-          <div className="mt-6">
-            <WhatsAppCTA message={productMessage(product.name)} size="lg" className="w-full sm:w-auto">
+          <div className="mt-6 flex items-center gap-3">
+            <WhatsAppCTA message={productMessage(product.name)} size="lg" className="flex-1 sm:flex-none">
               Tanya {product.name} via WhatsApp
             </WhatsAppCTA>
+            <WishlistButton slug={product.slug} name={product.name} className="size-12 rounded-md border border-input" />
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             Pesan otomatis menyebut nama produk. Ukuran, warna, dan ketersediaan dikonfirmasi lewat percakapan.

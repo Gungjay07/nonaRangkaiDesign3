@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { getCategoryLabel } from "@/data/products";
 import type { Product } from "@/types";
 
@@ -15,6 +16,7 @@ export function ProductCard({ product, sizes }: { product: Product; sizes?: stri
           sizes={sizes ?? "(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw"}
           className="photo-blend object-contain p-5 transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
+        <WishlistButton slug={product.slug} name={product.name} className="absolute top-1 right-1" />
       </div>
       <div className="mt-4">
         <p className="text-sm text-muted-foreground">{getCategoryLabel(product.category)}</p>

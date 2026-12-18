@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { BrandIntro } from "@/components/home/brand-intro";
 import { ClientStrip } from "@/components/home/client-strip";
 import { CtaSection } from "@/components/home/cta-section";
-import { FeaturedCategories } from "@/components/home/featured-categories";
-import { FeaturedProducts } from "@/components/home/featured-products";
 import { HeroSection } from "@/components/home/hero-section";
-import { PortfolioPreview } from "@/components/home/portfolio-preview";
+import { PortfolioShowcase } from "@/components/home/portfolio-showcase";
+import { ProductEssentials } from "@/components/home/product-essentials";
 import { WhySection } from "@/components/home/why-section";
 import { site } from "@/data/site";
 
@@ -23,11 +22,10 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <PortfolioShowcase />
+      <ProductEssentials />
       <BrandIntro />
-      <FeaturedCategories />
-      <FeaturedProducts />
       <WhySection />
-      <PortfolioPreview />
       <ClientStrip />
       <CtaSection />
     </>

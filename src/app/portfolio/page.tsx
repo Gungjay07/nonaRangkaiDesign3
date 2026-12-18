@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { PortfolioGrid } from "@/components/portfolio/portfolio-grid";
+import { PortfolioBrowser } from "@/components/portfolio/portfolio-browser";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { publishedPortfolio } from "@/data/portfolio";
+import { portfolioCategories, publishedPortfolio } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Karya Nona Rangkai: dekorasi akad, ruang acara, rangkaian meja, dan hadiah bunga.",
+  description: "Dekorasi bunga Nona Rangkai untuk pernikahan, pertunangan, sangjit, dan ulang tahun di berbagai venue di Jakarta dan sekitarnya.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -19,11 +19,11 @@ export default function PortfolioPage() {
             Portfolio <em>karya.</em>
           </>
         }
-        description="Pekerjaan yang sudah ditata, dari dekorasi tepi danau sampai rangkaian di atas meja tamu."
+        description="Dekorasi yang sudah kami tata, dari kapel dan restoran sampai taman dan ballroom hotel."
       />
       <div className="mt-14">
         {publishedPortfolio.length > 0 ? (
-          <PortfolioGrid projects={publishedPortfolio} />
+          <PortfolioBrowser projects={publishedPortfolio} categories={portfolioCategories} />
         ) : (
           <p className="max-w-xl rounded-md border border-dashed border-input bg-card p-8 text-muted-foreground">
             Project akan ditampilkan di sini setelah foto dan detailnya tersedia.

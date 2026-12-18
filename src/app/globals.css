@@ -167,3 +167,80 @@
     transition: none;
   }
 }
+
+/* Hero copy follows the active slide: a short fade-up each time it changes. */
+@keyframes hero-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-text-in {
+  animation: hero-text-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-text-in {
+    animation: none;
+  }
+}
+
+/* Menu drawer items arrive one after another (delay set inline per item). */
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-item-in {
+  animation: menu-item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Wishlist heart: a short pop plus a fading ring when an item is saved. */
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  65% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.heart-pop {
+  animation: heart-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes heart-ring {
+  from { opacity: 0.55; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.25); }
+}
+.heart-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--primary);
+  pointer-events: none;
+  animation: heart-ring 0.55s ease-out forwards;
+}
+@keyframes badge-bump {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.badge-bump {
+  animation: badge-bump 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-item-in,
+  .heart-pop,
+  .badge-bump {
+    animation: none;
+  }
+  .heart-ring {
+    display: none;
+  }
+}

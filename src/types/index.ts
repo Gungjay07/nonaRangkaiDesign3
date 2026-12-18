@@ -22,12 +22,16 @@ export interface Product {
   published: boolean;
 }
 
-export type PortfolioCategory = "pernikahan" | "acara" | "hadiah" | "rangkaian-meja";
+export type PortfolioCategory = "pernikahan" | "pertunangan" | "ulang-tahun";
 
 export interface PortfolioProject {
   id: string;
   slug: string;
   title: string;
+  /** Where the decor was set up. */
+  venue: string;
+  /** Type of event, e.g. "Pernikahan", "Sangjit". */
+  occasion: string;
   category: PortfolioCategory;
   clientName?: string;
   year?: number;

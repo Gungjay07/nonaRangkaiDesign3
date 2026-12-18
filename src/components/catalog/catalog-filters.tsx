@@ -13,9 +13,11 @@ type Props = {
   category: CategoryFilter;
   onCategoryChange: (value: CategoryFilter) => void;
   categories: { slug: ProductCategory; label: string }[];
+  /** Set when the visitor arrives from the header search link. */
+  autoFocus?: boolean;
 };
 
-export function CatalogFilters({ query, onQueryChange, category, onCategoryChange, categories }: Props) {
+export function CatalogFilters({ query, onQueryChange, category, onCategoryChange, categories, autoFocus }: Props) {
   const options: { slug: CategoryFilter; label: string }[] = [{ slug: "semua", label: "Semua" }, ...categories];
   return (
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -32,6 +34,7 @@ export function CatalogFilters({ query, onQueryChange, category, onCategoryChang
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Misalnya: tulip, mawar putih"
             autoComplete="off"
+            autoFocus={autoFocus}
             className="h-11 rounded-md bg-card pl-10"
           />
         </div>

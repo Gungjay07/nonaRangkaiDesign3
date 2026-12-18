@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PortfolioCard } from "@/components/portfolio/portfolio-card";
 import { PageBreadcrumb } from "@/components/shared/breadcrumb";
 import { WhatsAppCTA } from "@/components/shared/whatsapp-cta";
-import { getPortfolioCategoryLabel, getProject, publishedPortfolio } from "@/data/portfolio";
+import { getProject, publishedPortfolio } from "@/data/portfolio";
 import { projectMessage } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   return {
     title: project.title,
-    description: project.summary,
+    description: `${project.occasion} di ${project.venue}. ${project.summary}`,
     alternates: { canonical: `/portfolio/${project.slug}` },
     openGraph: { images: [{ url: project.coverImage.src, alt: project.coverImage.alt }] },
   };
@@ -30,7 +30,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const others = publishedPortfolio.filter((p) => p.id !== project.id).slice(0, 2);
+  const others = publishedPortfolio.filter((p) => p.id !== project.id && p.category === project.category).slice(0, 2);
   const [, ...extra] = project.gallery;
 
   return (
@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
         ]}
       />
       <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="relative aspect-square overflow-hidden rounded-md bg-secondary lg:col-span-7">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-secondary lg:col-span-7">
           <Image
             src={project.coverImage.src}
             alt={project.coverImage.alt}
@@ -58,8 +58,12 @@ export default async function ProjectPage({ params }: Props) {
           <p className="mt-5 text-lg">{project.summary}</p>
           <dl className="mt-8 divide-y border-y">
             <div className="grid grid-cols-3 gap-4 py-3">
-              <dt className="text-muted-foreground">Jenis</dt>
-              <dd className="col-span-2">{getPortfolioCategoryLabel(project.category)}</dd>
+              <dt className="text-muted-foreground">Acara</dt>
+              <dd className="col-span-2">{project.occasion}</dd>
+            </div>
+            <div className="grid grid-cols-3 gap-4 py-3">
+              <dt className="text-muted-foreground">Lokasi</dt>
+              <dd className="col-span-2">{project.venue}</dd>
             </div>
             {project.clientName ? (
               <div className="grid grid-cols-3 gap-4 py-3">
@@ -74,7 +78,6 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             ) : null}
           </dl>
-          <p className="mt-8 max-w-prose text-muted-foreground">{project.description}</p>
           <div className="mt-8">
             <WhatsAppCTA message={projectMessage(project.title)} size="lg" className="w-full sm:w-auto">
               Buat project serupa
@@ -84,13 +87,26 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       {extra.length > 0 ? (
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
-          {extra.map((img) => (
-            <li key={img.src} className="relative aspect-[4/3] overflow-hidden rounded-md bg-secondary">
-              <Image src={img.src} alt={img.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
-            </li>
-          ))}
-        </ul>
+        <section aria-labelledby="galeri-title" className="mt-20 lg:mt-28">
+          <h2 id="galeri-title" className="text-[clamp(1.75rem,3vw,2.5rem)]">
+            Galeri <em>dekorasi</em>
+          </h2>
+          {/* Masonry columns keep every photo at its own ratio, so nothing gets cropped. */}
+          <ul className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {extra.map((img) => (
+              <li key={img.src} className="mb-4 break-inside-avoid overflow-hidden rounded-md bg-secondary">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  className="h-auto w-full"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
 
       {others.length > 0 ? (
