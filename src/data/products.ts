@@ -2,8 +2,9 @@ import type { Product, ProductCategory } from "@/types";
 
 /*
   Real Nona Rangkai product photos, one per product, exported from the owner's Canva catalogs.
-  Names are neutral ("Vase Arrangement 01") because no product names were supplied; no prices are
-  published. TODO (owner): rename products, add prices or details in `specifications` when ready.
+  Names are neutral ("Vase Arrangement 01") because no product names were supplied.
+  TODO (owner): prices below are SAMPLE values for the client preview, not the real price list.
+  Replace PRICE_RANGE (or set each product's price) with the real prices before launch, and rename products.
 */
 
 export const productCategories: { slug: ProductCategory; label: string; blurb: string }[] = [
@@ -14,6 +15,22 @@ export const productCategories: { slug: ProductCategory; label: string; blurb: s
   { slug: "bouquet", label: "Bouquet", blurb: "Hand-tied bouquets for gifts, graduations, and birthdays." },
   { slug: "wedding-bouquet", label: "Wedding Bouquet", blurb: "Bouquets for the bride on the wedding day." },
 ];
+
+/* Sample price range per category, in rupiah; each product gets a fixed step inside its range. */
+const PRICE_RANGE: Record<ProductCategory, [number, number]> = {
+  vase: [1_250_000, 2_500_000],
+  bloombox: [450_000, 900_000],
+  rattan: [650_000, 1_200_000],
+  standing: [1_500_000, 3_000_000],
+  bouquet: [350_000, 850_000],
+  "wedding-bouquet": [1_200_000, 2_500_000],
+};
+
+function samplePrice(category: ProductCategory, i: number) {
+  const [min, max] = PRICE_RANGE[category];
+  const steps = Math.round((max - min) / 50_000);
+  return min + ((i * 7) % (steps + 1)) * 50_000;
+}
 
 const blurbs = Object.fromEntries(productCategories.map((c) => [c.slug, c])) as Record<
   ProductCategory,
@@ -44,6 +61,7 @@ function build(category: ProductCategory, count: number): Product[] {
           alt: `${name}, a Nona Rangkai flower arrangement`,
         },
       ],
+      price: samplePrice(category, i),
       featured: FEATURED.has(slug),
       published: true,
     };

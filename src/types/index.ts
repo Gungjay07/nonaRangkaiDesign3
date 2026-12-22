@@ -15,7 +15,7 @@ export interface Product {
   shortDescription: string;
   description: string;
   images: ProductImage[];
-  /** Rupiah. Leave undefined until the owner approves publishing prices. */
+  /** Rupiah. Undefined shows "Contact us for a quote" instead of a price. */
   price?: number;
   featured: boolean;
   specifications?: { label: string; value: string }[];

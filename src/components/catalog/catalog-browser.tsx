@@ -11,10 +11,12 @@ import type { Product, ProductCategory } from "@/types";
 import { CatalogCard } from "./catalog-card";
 
 type CategoryFilter = ProductCategory | "all";
-type Sort = "recommended" | "name-az" | "name-za";
+type Sort = "recommended" | "price-asc" | "price-desc" | "name-az" | "name-za";
 
 const sorts: { value: Sort; label: string }[] = [
   { value: "recommended", label: "Recommended" },
+  { value: "price-asc", label: "Price, low to high" },
+  { value: "price-desc", label: "Price, high to low" },
   { value: "name-az", label: "Name, A to Z" },
   { value: "name-za", label: "Name, Z to A" },
 ];
@@ -76,6 +78,8 @@ function CatalogBrowserInner({ products, categories }: Props) {
     const list = products.filter(
       (p) => (category === "all" || p.category === category) && (q === "" || p.name.toLowerCase().includes(q)),
     );
+    if (sort === "price-asc") return [...list].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    if (sort === "price-desc") return [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     if (sort === "name-az") return [...list].sort((a, b) => a.name.localeCompare(b.name, "en"));
     if (sort === "name-za") return [...list].sort((a, b) => b.name.localeCompare(a.name, "en"));
     return list;

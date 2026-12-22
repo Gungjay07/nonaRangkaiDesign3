@@ -14,7 +14,7 @@ export function BrandMark({ className }: { className?: string }) {
     >
       <span
         aria-hidden="true"
-        className="block aspect-[1600/148] w-[clamp(9.5rem,22vw,13rem)] bg-current [mask:url(/brand/nona-rangkai-wordmark.png)_center/contain_no-repeat]"
+        className="block aspect-[1600/148] w-[clamp(7.5rem,15vw,13rem)] bg-current [mask:url(/brand/nona-rangkai-wordmark.png)_center/contain_no-repeat]"
       />
     </Link>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HoverGallery } from "@/components/shared/hover-gallery";
+import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types";
 
 /** LV-style listing cell: tall photo panel, photos cycle on hover. */
@@ -22,6 +23,7 @@ export function CatalogCard({ product, note, priority }: { product: Product; not
           </Link>
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{note}</p>
+        {product.price ? <p className="mt-1.5 font-sans text-sm font-medium">{formatPrice(product.price)}</p> : null}
       </div>
     </article>
   );

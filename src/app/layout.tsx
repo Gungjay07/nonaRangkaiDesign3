@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Marcellus } from "next/font/google";
+import { Be_Vietnam_Pro, Gotu } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ScrollStepper } from "@/components/layout/scroll-stepper";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -7,17 +7,16 @@ import { TouchActive } from "@/components/layout/touch-active";
 import { site } from "@/data/site";
 import "./globals.css";
 
-// Marcellus: flared capitals closest to the Nona Rangkai logo lettering, used for headings.
-// DM Sans: round, open sans for UI and body, stays readable at small sizes.
-const marcellus = Marcellus({
-  variable: "--font-marcellus",
+// Fonts from the Nona Rangkai Canva website template: Gotu for headings, Be Vietnam Pro for body and UI.
+const gotu = Gotu({
+  variable: "--font-gotu",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const beVietnamPro = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam-pro",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
@@ -43,7 +42,7 @@ export const viewport: Viewport = { themeColor: "#26382d", viewportFit: "cover" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${marcellus.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${gotu.variable} ${beVietnamPro.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>

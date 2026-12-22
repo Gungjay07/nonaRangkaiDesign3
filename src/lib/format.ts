@@ -5,3 +5,8 @@ export function formatPhone(digits: string) {
   const groups = [rest.slice(0, 3), ...(rest.slice(3).match(/.{1,4}/g) ?? [])].filter(Boolean);
   return `+${cc} ${groups.join(" ")}`;
 }
+
+/** 1500000 -> "Rp. 1.500.000,-", the format used in the Nona Rangkai Canva template. */
+export function formatPrice(rupiah: number) {
+  return `Rp. ${rupiah.toLocaleString("id-ID")},-`;
+}

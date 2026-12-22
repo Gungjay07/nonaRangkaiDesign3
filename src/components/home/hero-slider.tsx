@@ -110,17 +110,17 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
 
       {/* 100lvh - 100dvh = space currently taken by browser toolbars; lift the copy above them. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 supports-[height:100lvh]:bottom-[calc(4rem+100lvh-100dvh+env(safe-area-inset-bottom))]">
-        <div className="container-page text-white">
+        <div className="container-page text-white max-sm:px-10">
           <div key={current.id} className="hero-text-in">
-            <h1 id="hero-title" className="pointer-events-auto text-[clamp(3rem,11vw,6rem)] leading-[1.05]">
+            <h1 id="hero-title" className="pointer-events-auto text-[clamp(2.5rem,10vw,5.5rem)] leading-[1.35]">
               <span className="block">{line1}</span>
               {line2 ? <span className="block">{line2}</span> : null}
             </h1>
-            <p className="mt-4 text-[clamp(1.125rem,2.2vw,1.5rem)]">{current.tagline}</p>
+            <p className="mt-2 text-[clamp(1.375rem,2.2vw,1.75rem)]">{current.tagline}</p>
           </div>
           <Link
             href={current.cta.href}
-            className="pointer-events-auto mt-8 flex min-h-14 w-full items-center justify-center border border-white text-base text-white transition-colors hover:bg-white hover:text-primary active:bg-white/80 sm:max-w-sm"
+            className="pointer-events-auto mt-8 flex min-h-16 w-full items-center justify-center rounded-md border-[1.5px] border-white font-display text-lg text-white transition-colors hover:bg-white hover:text-primary active:bg-white/80 sm:max-w-sm"
           >
             {current.cta.label}
             <span className="sr-only">: {current.title}</span>
@@ -138,9 +138,10 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
               onClick={() => goTo(i)}
               aria-label={`Slide ${i + 1} of ${slides.length}: ${s.title}`}
               aria-current={i === index ? "true" : undefined}
-              className="group/dash flex h-11 w-7 items-center justify-center"
+              className="group/dash flex h-11 w-[2.875rem] items-center justify-center"
             >
-              <span className={cn("h-0.5 w-6 transition-colors duration-300", i === index ? "bg-white" : "bg-white/40 group-hover/dash:bg-white/70")} />
+              {/* As in the Canva template: the current dash is brand green, the others white. */}
+              <span className={cn("h-[3px] w-9 transition-colors duration-300", i === index ? "bg-[#26382d]" : "bg-white group-hover/dash:bg-white/70")} />
             </button>
           ))}
         </div>

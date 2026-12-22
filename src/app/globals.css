@@ -35,9 +35,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-marcellus), Georgia, serif;
-  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-gotu), Georgia, serif;
+  --font-display: var(--font-gotu), Georgia, serif;
   --color-sage: var(--sage);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -87,13 +87,13 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-marcellus), Georgia, serif;
+    font-family: var(--font-gotu), Georgia, serif;
     font-weight: 400;
     line-height: 1.12;
     letter-spacing: 0;
     text-wrap: balance;
   }
-  /* Marcellus has no italic, so emphasis in headings is colour only (no fake slanted letters). */
+  /* Gotu has no italic, so emphasis in headings is colour only (no fake slanted letters). */
   h1 em,
   h2 em,
   h3 em {

@@ -10,6 +10,7 @@ import { ContactTrigger } from "@/components/shared/contact-trigger";
 import { ProductStickyBar } from "@/components/product/sticky-bar";
 import { WhatsAppCTA } from "@/components/shared/whatsapp-cta";
 import { getCategoryLabel, getProduct, getRelatedProducts, publishedProducts } from "@/data/products";
+import { formatPrice } from "@/lib/format";
 import { productMessage } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -39,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
   const related = getRelatedProducts(product, 4);
   const [main] = product.images;
   const category = getCategoryLabel(product.category);
-  const priceNote = product.price ? `IDR ${product.price.toLocaleString("en-US")}` : "Contact us for a quote";
+  const priceNote = product.price ? formatPrice(product.price) : "Contact us for a quote";
   const message = productMessage(product.name);
 
   return (
@@ -52,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="w-full max-w-sm">
             <p className="text-sm text-muted-foreground">{category}</p>
             <h1 className="mt-1 text-[2.25rem] leading-tight">{product.name}</h1>
-            <p className="mt-2 text-sm">{priceNote}</p>
+            <p className="mt-2 font-sans text-lg font-medium">{priceNote}</p>
 
             <Link
               href={`/catalog?category=${product.category}`}

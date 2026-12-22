@@ -16,7 +16,7 @@ export default function CatalogPage() {
         <h1 className="text-[clamp(2rem,4vw,3rem)]">
           Our <em>arrangements</em>
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">Ask us on WhatsApp for prices and availability.</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">Ask us on WhatsApp for availability and custom orders.</p>
       </div>
       <Suspense fallback={<p className="container-page text-muted-foreground">Loading the catalogue...</p>}>
         <CatalogBrowser products={publishedProducts} categories={productCategories} />
