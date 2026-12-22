@@ -6,13 +6,13 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
   return (
     <div className="container-page py-28 lg:py-40">
       <h1 className="text-[clamp(2.5rem,5.5vw,4.25rem)]">
-        Halaman gagal <em>dimuat.</em>
+        This page <em>failed to load.</em>
       </h1>
       <p className="mt-5 max-w-md text-lg text-muted-foreground">
-        Terjadi kesalahan di sisi kami. Coba muat ulang, atau kembali beberapa saat lagi.
+        Something went wrong on our side. Try reloading, or come back in a moment.
       </p>
       <Button size="lg" onClick={reset} className="mt-8">
-        Coba lagi
+        Try again
       </Button>
     </div>
   );

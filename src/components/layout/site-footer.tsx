@@ -1,66 +1,97 @@
 import Link from "next/link";
-import { navItems, site } from "@/data/site";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { ContactTrigger } from "@/components/shared/contact-trigger";
+import { productCategories } from "@/data/products";
+import { site } from "@/data/site";
+import { formatPhone } from "@/lib/format";
+import { getWhatsAppNumber, getWhatsAppUrl } from "@/lib/whatsapp";
 import { BrandMark } from "./brand-mark";
 
+const linkClass = "inline-flex min-h-10 items-center text-sm hover:text-primary";
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h2 className="font-sans text-sm font-medium text-foreground">{title}</h2>
+      <div className="mt-4">{children}</div>
+    </div>
+  );
+}
+
+/** Four plain columns, a quiet bottom row, and a small centred wordmark. */
 export function SiteFooter() {
   const whatsapp = getWhatsAppUrl(site.whatsappGreeting);
+  const number = getWhatsAppNumber();
   return (
-    <footer className="mt-auto border-t bg-card">
-      <div className="container-page grid gap-12 py-14 md:grid-cols-[1.4fr_1fr] lg:grid-cols-[1.6fr_1fr_1fr] lg:py-16">
-        <div className="max-w-sm">
-          <BrandMark />
-          <p className="mt-4 text-muted-foreground">
-            Florist yang merangkai hand bouquet, rangkaian vas, dan dekorasi bunga untuk hadiah, pernikahan, dan acara.
+    <footer className="theme-green mt-auto bg-background pb-[env(safe-area-inset-bottom)] text-foreground">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+        <Column title="Help">
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+            Consultations and orders through{" "}
+            {whatsapp ? (
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">
+                WhatsApp
+              </a>
+            ) : (
+              <span className="text-foreground">WhatsApp (number not set)</span>
+            )}
+            .
           </p>
-        </div>
-        <nav aria-label="Navigasi footer">
-          <p className="font-display text-xl">Jelajahi</p>
-          <ul className="mt-3 grid grid-cols-2 gap-x-6 md:grid-cols-1">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="font-display text-xl">Hubungi kami</p>
-          <ul className="mt-3 space-y-1">
-            <li>
-              {whatsapp ? (
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">
-                  WhatsApp
-                </a>
-              ) : (
-                <span className="inline-flex min-h-11 items-center text-muted-foreground">
-                  WhatsApp (nomor belum diatur)
-                </span>
-              )}
-            </li>
-            {site.instagramUrl ? (
+          <ul className="mt-3 space-y-0.5 text-sm text-muted-foreground">
+            {number && whatsapp ? (
               <li>
-                <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">
-                  Instagram
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-foreground hover:text-primary">
+                  {formatPhone(number)}
                 </a>
               </li>
             ) : null}
-            {site.address ? <li className="text-muted-foreground">{site.address}</li> : null}
-            {site.openingHours ? <li className="text-muted-foreground">{site.openingHours}</li> : null}
+            {site.email ? (
+              <li>
+                <a href={`mailto:${site.email}`} className="inline-flex min-h-10 items-center text-foreground hover:text-primary">
+                  {site.email}
+                </a>
+              </li>
+            ) : null}
+            {site.address ? <li className="py-1">{site.address}</li> : null}
+            {site.openingHours ? <li className="py-1">{site.openingHours}</li> : null}
+            <li><ContactTrigger className={linkClass}>Contact us</ContactTrigger></li>
           </ul>
-        </div>
-      </div>
-      <div aria-hidden="true" className="container-page overflow-hidden pb-2 select-none max-sm:hidden">
-        <p className="font-display text-[clamp(3.5rem,15vw,13rem)] leading-[0.9] font-medium tracking-tight whitespace-nowrap text-secondary">
-          Nona <em className="italic">Rangkai</em>
-        </p>
+        </Column>
+        <Column title="Catalogue">
+          <ul>
+            {productCategories.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/catalog?category=${c.slug}`} className={linkClass}>{c.label}</Link>
+              </li>
+            ))}
+            <li><Link href="/catalog" className={linkClass}>All arrangements</Link></li>
+          </ul>
+        </Column>
+        <Column title="About Nona Rangkai">
+          <ul>
+            <li><Link href="/about" className={linkClass}>Our story</Link></li>
+            <li><Link href="/portfolio" className={linkClass}>Portfolio</Link></li>
+            <li><Link href="/client" className={linkClass}>Venues we have decorated</Link></li>
+          </ul>
+        </Column>
+        <Column title="Connect">
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+            See our latest work in the{" "}
+            <Link href="/portfolio" className="text-foreground underline underline-offset-4 hover:text-primary">portfolio</Link>.
+          </p>
+          {site.instagramUrl ? (
+            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-3`}>
+              Instagram {site.instagramHandle}
+            </a>
+          ) : site.instagramHandle ? (
+            <p className="mt-3 text-sm">Instagram {site.instagramHandle}</p>
+          ) : null}
+        </Column>
       </div>
       <div className="border-t">
-        <p className="container-page py-5 text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Nona Rangkai. Seluruh hak cipta dilindungi.
-        </p>
+        <p className="container-page py-5 text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Nona Rangkai</p>
+      </div>
+      <div className="flex justify-center pb-8">
+        <BrandMark className="text-foreground" />
       </div>
     </footer>
   );

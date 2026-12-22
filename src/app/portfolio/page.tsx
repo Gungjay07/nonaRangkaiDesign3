@@ -1,35 +1,25 @@
 import type { Metadata } from "next";
 import { PortfolioBrowser } from "@/components/portfolio/portfolio-browser";
-import { SectionHeading } from "@/components/shared/section-heading";
 import { portfolioCategories, publishedPortfolio } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Dekorasi bunga Nona Rangkai untuk pernikahan, pertunangan, sangjit, dan ulang tahun di berbagai venue di Jakarta dan sekitarnya.",
+  description: "Nona Rangkai floral decor for weddings, engagements, sangjit ceremonies, and birthdays at venues in and around Jakarta.",
   alternates: { canonical: "/portfolio" },
 };
 
 export default function PortfolioPage() {
   return (
-    <div className="container-page pt-12 pb-24 lg:pt-20 lg:pb-32">
-      <SectionHeading
-        as="h1"
-        title={
-          <>
-            Portfolio <em>karya.</em>
-          </>
-        }
-        description="Dekorasi yang sudah kami tata, dari kapel dan restoran sampai taman dan ballroom hotel."
-      />
-      <div className="mt-14">
-        {publishedPortfolio.length > 0 ? (
-          <PortfolioBrowser projects={publishedPortfolio} categories={portfolioCategories} />
-        ) : (
-          <p className="max-w-xl rounded-md border border-dashed border-input bg-card p-8 text-muted-foreground">
-            Project akan ditampilkan di sini setelah foto dan detailnya tersedia.
-          </p>
-        )}
+    <div className="pb-28">
+      <div className="container-page pt-10 pb-2 text-center lg:pt-14">
+        <h1 className="text-[clamp(2rem,4vw,3rem)]">
+          Decor <em>portfolio</em>
+        </h1>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+          Decor we have set up, from chapels and restaurants to gardens and hotel ballrooms.
+        </p>
       </div>
+      <PortfolioBrowser projects={publishedPortfolio} categories={portfolioCategories} />
     </div>
   );
 }

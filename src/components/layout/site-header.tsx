@@ -1,30 +1,25 @@
 import Link from "next/link";
 import { SearchIcon } from "lucide-react";
 import { WhatsAppCTA } from "@/components/shared/whatsapp-cta";
-import { WishlistLink } from "@/components/wishlist/wishlist-link";
 import { site } from "@/data/site";
 import { BrandMark } from "./brand-mark";
+import { ContactDrawer } from "./contact-drawer";
 import { MenuDrawer } from "./mobile-nav";
 import { StickyHeader } from "./sticky-header";
 
-/** LV-style bar: menu and search on the left, wordmark centred, contact and wishlist on the right. */
+/** Wordmark on the left; search and contact (from tablet up) and the menu icon on the right, as in the Canva template. */
 export function SiteHeader() {
   return (
     <StickyHeader>
-      <div className="container-page grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-2 transition-[height] duration-300 group-data-[overlay=true]:text-white lg:h-[4.5rem] lg:group-data-[scrolled=true]:h-14">
-        <div className="flex items-center gap-2 sm:gap-4">
-          <MenuDrawer cta={<WhatsAppCTA message={site.whatsappGreeting} className="w-full">Pesan via WhatsApp</WhatsAppCTA>} />
-          <Link href="/katalog?cari=1" aria-label="Cari rangkaian" className="hidden min-h-11 items-center gap-2 px-2 text-sm transition-opacity hover:opacity-70 sm:inline-flex">
+      <div className="container-page flex h-16 items-center justify-between gap-4 transition-[height] duration-300 lg:h-[4.5rem] lg:group-data-[scrolled=true]:h-14">
+        <BrandMark className="text-foreground" />
+        <div className="flex items-center gap-2 md:gap-4">
+          <Link href="/catalog?search=1" aria-label="Search arrangements" className="hidden min-h-11 items-center gap-2 px-2 text-sm transition-opacity hover:opacity-70 md:inline-flex">
             <SearchIcon aria-hidden="true" className="size-[1.1rem]" />
-            <span>Cari</span>
+            <span>Search</span>
           </Link>
-        </div>
-        <BrandMark className="justify-self-center" />
-        <div className="flex items-center justify-end gap-1 sm:gap-3">
-          <Link href="/kontak" className="hidden min-h-11 items-center px-2 text-sm transition-opacity hover:opacity-70 md:inline-flex">
-            Hubungi kami
-          </Link>
-          <WishlistLink />
+          <ContactDrawer />
+          <MenuDrawer cta={<WhatsAppCTA message={site.whatsappGreeting} className="w-full">Order on WhatsApp</WhatsAppCTA>} />
         </div>
       </div>
     </StickyHeader>

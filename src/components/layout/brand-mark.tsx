@@ -1,15 +1,21 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Text wordmark. TODO (owner): swap for the official logo file once provided. */
+/**
+ * Official Nona Rangkai landscape logo (public/brand). Used as a mask so the logo takes the current
+ * text colour: white on the green header and footer.
+ */
 export function BrandMark({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="Nona Rangkai, ke beranda"
-      className={cn("inline-flex min-h-11 items-center font-display text-[1.7rem] leading-none font-medium tracking-tight", className)}
+      aria-label="Nona Rangkai, home"
+      className={cn("inline-flex min-h-11 items-center text-primary", className)}
     >
-      Nona <em className="ml-1.5 font-medium text-primary italic group-data-[overlay=true]:text-white">Rangkai</em>
+      <span
+        aria-hidden="true"
+        className="block aspect-[1600/148] w-[clamp(9.5rem,22vw,13rem)] bg-current [mask:url(/brand/nona-rangkai-wordmark.png)_center/contain_no-repeat]"
+      />
     </Link>
   );
 }

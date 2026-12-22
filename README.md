@@ -18,7 +18,7 @@ Tanpa `NEXT_PUBLIC_WHATSAPP_NUMBER`, semua tombol WhatsApp tampil nonaktif denga
 ## Struktur
 
 ```
-src/app/            route: /, /katalog, /katalog/[slug], /portfolio, /portfolio/[slug], /client, /tentang-kami, /kontak
+src/app/            route: /, /katalog, /katalog/[slug], /portfolio, /portfolio/[slug], /client, /tentang-kami (kontak lewat panel "Hubungi kami" di header)
 src/components/     layout/ home/ catalog/ portfolio/ shared/ ui/ (shadcn)
 src/data/           products.ts, portfolio.ts, clients.ts, site.ts  <- semua konten di sini
 src/lib/whatsapp.ts satu-satunya tempat membuat URL WhatsApp
@@ -47,4 +47,3 @@ Design token (warna, radius, font) ada di `src/app/globals.css`.
 - [ ] Cerita pendiri, tahun berdiri, foto studio atau tim (halaman Tentang Kami).
 - [ ] Instagram, alamat, area layanan, jam operasional.
 - [ ] Domain final (`NEXT_PUBLIC_SITE_URL`) dan gambar Open Graph bermerek.
-- [ ] Konfirmasi tiga poin pembeda di `src/components/home/why-section.tsx`.

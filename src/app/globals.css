@@ -5,7 +5,8 @@
 /*
   Nona Rangkai design tokens (design.md section 2).
   Fixed light theme: warm paper background suits an editorial florist, no dark toggle shipped.
-  Core palette: Background / Primary rose / Secondary blush. One accent: sage.
+  Brand base is deep green #26382d (owner reference: green header with the white logo).
+  Light sage from the logo files is the soft secondary.
 */
 :root {
   --background: #faf8f5;
@@ -14,28 +15,30 @@
   --card-foreground: #292522;
   --popover: #ffffff;
   --popover-foreground: #292522;
-  --primary: #7b3f4a;
+  --primary: #26382d;
   --primary-foreground: #ffffff;
-  --secondary: #e9ddd8;
+  --secondary: #d2ddc4;
   --secondary-foreground: #292522;
-  --muted: #f3eee9;
+  --muted: #f1f2ed;
   --muted-foreground: #77716d;
-  --accent: #a7a58a;
+  --accent: #d2ddc4;
   --accent-foreground: #292522;
   --destructive: #a33a2f;
   --border: #e8e1dc;
   /* Input edges carry meaning, so they need 3:1 against the page (non-text contrast). */
   --input: #8a837e;
-  --ring: #7b3f4a;
-  /* Muted copy on the blush section color: #77716d is only 3.6:1 there. */
+  --ring: #26382d;
+  /* Muted copy on the sage section colour (#5e5852 is 4.97:1 there; #77716d fails). */
+  --sage: #506158;
   --muted-on-secondary: #5e5852;
   --radius: 0.25rem;
 }
 
 @theme inline {
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-cormorant), Georgia, serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-heading: var(--font-marcellus), Georgia, serif;
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --color-sage: var(--sage);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,6 +73,7 @@
   }
   html {
     @apply font-sans;
+    background-color: var(--background);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -83,18 +87,22 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-cormorant), Georgia, serif;
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+    font-family: var(--font-marcellus), Georgia, serif;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0;
     text-wrap: balance;
   }
+  /* Marcellus has no italic, so emphasis in headings is colour only (no fake slanted letters). */
   h1 em,
   h2 em,
   h3 em {
-    font-style: italic;
+    font-style: normal;
     color: var(--primary);
-    font-weight: 500;
+    font-weight: 400;
+  }
+  .font-display {
+    font-synthesis: none;
   }
   p {
     text-wrap: pretty;
@@ -123,19 +131,34 @@
     outline-offset: 3px;
   }
 
+  /*
+    Reduced motion: drop large movement (slides, zooms, pops) but keep opacity and colour fades,
+    which do not trigger motion sensitivity. Killing every transition made the site feel broken.
+  */
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
     }
   }
 }
+
+/*
+  Green surfaces (header, footer): the same utilities read from these overrides, so text, muted copy,
+  borders, and hovers stay legible on #26382d. White on it is 12.5:1, #c9d3c0 is 8:1.
+*/
+.theme-green {
+  --background: #26382d;
+  --card: #26382d;
+  --foreground: #ffffff;
+  --muted-foreground: #c9d3c0;
+  --border: rgba(255, 255, 255, 0.16);
+  --input: #c9d3c0;
+  --primary: #d2ddc4;
+  --ring: #d2ddc4;
+}
+
 
 @layer components {
   /* Page-wide container (design.md section 8: consistent max-w-7xl). */
@@ -162,9 +185,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal {
-    opacity: 1;
     transform: none;
-    transition: none;
+    transition: opacity 0.9s ease-out var(--reveal-delay, 0ms);
   }
 }
 
@@ -182,9 +204,17 @@
 .hero-text-in {
   animation: hero-text-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+@keyframes fade-in-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-text-in {
-    animation: none;
+    animation-name: fade-in-only;
   }
 }
 
@@ -192,7 +222,7 @@
 @keyframes menu-item-in {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(14px);
   }
   to {
     opacity: 1;
@@ -203,44 +233,51 @@
   animation: menu-item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* Wishlist heart: a short pop plus a fading ring when an item is saved. */
-@keyframes heart-pop {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.35); }
-  65% { transform: scale(0.92); }
-  100% { transform: scale(1); }
+/* Page change: content fades in (opacity only, see app/template.tsx). */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
-.heart-pop {
-  animation: heart-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+.page-enter {
+  animation: page-enter 0.45s ease-out both;
 }
-@keyframes heart-ring {
-  from { opacity: 0.55; transform: scale(0.4); }
-  to { opacity: 0; transform: scale(1.25); }
+
+/* Touch: no grey tap flash; press states come from :active styles instead. */
+@media (hover: none) {
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
-.heart-ring {
-  position: absolute;
-  inset: 6px;
-  border-radius: 9999px;
-  border: 1.5px solid var(--primary);
-  pointer-events: none;
-  animation: heart-ring 0.55s ease-out forwards;
+
+/* Contact drawer content arrives from the right, one row after another. */
+@keyframes drawer-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-@keyframes badge-bump {
-  0% { transform: scale(0.6); }
-  60% { transform: scale(1.2); }
-  100% { transform: scale(1); }
-}
-.badge-bump {
-  animation: badge-bump 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+.drawer-item-in {
+  animation: drawer-item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .menu-item-in,
-  .heart-pop,
-  .badge-bump {
-    animation: none;
+  .drawer-item-in {
+    animation-name: fade-in-only;
   }
-  .heart-ring {
-    display: none;
-  }
+}
+
+/* Browser chrome behind the transparent header and hero (status bar, toolbar, overscroll) matches the dark scrim. */
+html.chrome-dark {
+  background-color: #292522;
 }

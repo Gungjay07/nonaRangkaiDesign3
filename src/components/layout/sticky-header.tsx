@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Slims down slightly on scroll. On the home page the header floats transparent over the
- * full-bleed hero photo and turns solid after the first scroll.
+ * Brand-green bar with the white logo. On the home page it floats transparent over the hero photo
+ * and turns green after the first scroll. Slims down slightly on scroll.
  */
 export function StickyHeader({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -22,12 +22,20 @@ export function StickyHeader({ children }: { children: React.ReactNode }) {
 
   const overlay = isHome && !scrolled;
 
+  // iOS Safari paints the status bar and the area around its floating toolbar with the page
+  // background. Over the dark hero that showed as a light strip, so darken it while overlaid.
+  useEffect(() => {
+    document.documentElement.classList.toggle("chrome-dark", overlay);
+    return () => document.documentElement.classList.remove("chrome-dark");
+  }, [overlay]);
+
   return (
     <header
       data-scrolled={scrolled}
       data-overlay={overlay}
+      style={{ paddingTop: "env(safe-area-inset-top)" }}
       className={cn(
-        "group top-0 z-40 border-b bg-background transition-colors duration-300",
+        "theme-green group top-0 z-40 border-b bg-background text-foreground transition-colors duration-300",
         isHome ? "fixed inset-x-0" : "sticky",
         "data-[overlay=true]:border-transparent data-[overlay=true]:bg-transparent",
       )}

@@ -1,4 +1,4 @@
-export type ProductCategory = "hand-bouquet" | "rangkaian-vas";
+export type ProductCategory = "vase" | "bloombox" | "rattan" | "standing" | "bouquet" | "wedding-bouquet";
 
 export interface ProductImage {
   src: string;
@@ -22,7 +22,7 @@ export interface Product {
   published: boolean;
 }
 
-export type PortfolioCategory = "pernikahan" | "pertunangan" | "ulang-tahun";
+export type PortfolioCategory = "wedding" | "engagement" | "birthday";
 
 export interface PortfolioProject {
   id: string;
@@ -30,7 +30,7 @@ export interface PortfolioProject {
   title: string;
   /** Where the decor was set up. */
   venue: string;
-  /** Type of event, e.g. "Pernikahan", "Sangjit". */
+  /** Type of event, e.g. "Wedding", "Sangjit". */
   occasion: string;
   category: PortfolioCategory;
   clientName?: string;

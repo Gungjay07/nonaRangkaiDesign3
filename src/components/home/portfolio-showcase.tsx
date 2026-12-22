@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { PortfolioListCard } from "@/components/portfolio/portfolio-list-card";
 import { Reveal } from "@/components/shared/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { getProject } from "@/data/portfolio";
@@ -29,31 +29,21 @@ export function PortfolioShowcase() {
         <Reveal className="mx-auto max-w-xl text-center">
           <p className="font-display text-lg text-primary italic">Portfolio</p>
           <h2 id="showcase-title" className="mt-2 text-[clamp(2rem,4vw,3.1rem)]">
-            Jelajahi dekorasi <em>yang sudah kami tata.</em>
+            Explore the decor <em>we have set up.</em>
           </h2>
         </Reveal>
-        <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-4">
-          {projects.map((p, i) => (
-            <Reveal as="li" key={p.id} delay={(i % 4) * 90}>
-              <Link href={`/portfolio/${p.slug}`} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
-                  <Image
-                    src={p.coverImage.src}
-                    alt={p.coverImage.alt}
-                    fill
-                    sizes="(min-width: 1024px) 24vw, 48vw"
-                    className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
-                  />
-                </div>
-                <p className="mt-3 text-center text-sm leading-snug group-hover:text-primary sm:text-[0.95rem]">{p.venue}</p>
-                <p className="mt-0.5 text-center text-xs text-muted-foreground sm:text-sm">{p.occasion}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
+      </div>
+      <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 lg:gap-x-5 lg:gap-y-12 lg:grid-cols-4">
+        {projects.map((p) => (
+          <li key={p.id}>
+            <PortfolioListCard project={p} />
+          </li>
+        ))}
+      </ul>
+      <div className="container-page">
         <div className="mt-12 flex justify-center">
           <Link href="/portfolio" className={buttonVariants({ variant: "outline" })}>
-            Lihat semua portfolio
+            View the full portfolio
           </Link>
         </div>
       </div>

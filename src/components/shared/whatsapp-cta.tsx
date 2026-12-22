@@ -17,7 +17,7 @@ type Props = {
  */
 export function WhatsAppCTA({
   message,
-  children = "Konsultasi via WhatsApp",
+  children = "Consult on WhatsApp",
   variant = "default",
   size = "default",
   className,
@@ -29,7 +29,7 @@ export function WhatsAppCTA({
     return (
       <button type="button" disabled className={classes}>
         {children}
-        <span className="sr-only"> (nomor WhatsApp belum diatur)</span>
+        <span className="sr-only"> (WhatsApp number not set)</span>
       </button>
     );
   }
@@ -37,7 +37,7 @@ export function WhatsAppCTA({
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className={classes}>
       {children}
-      <span className="sr-only"> (membuka WhatsApp di tab baru)</span>
+      <span className="sr-only"> (opens WhatsApp in a new tab)</span>
     </a>
   );
 }

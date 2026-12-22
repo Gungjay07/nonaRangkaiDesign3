@@ -1,11 +1,14 @@
+import { site } from "@/data/site";
+
 /**
  * Single source for WhatsApp links.
  * The number comes from NEXT_PUBLIC_WHATSAPP_NUMBER (digits with country code, e.g. 62812...).
- * When it is missing we return null so callers render an honest disabled state, never a fake link.
+ * When it is missing we fall back to the number in site.ts.
  */
 export function getWhatsAppNumber(): string | null {
   const digits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
-  return digits.length >= 8 ? digits : null;
+  if (digits.length >= 8) return digits;
+  return site.whatsappNumber;
 }
 
 export function getWhatsAppUrl(message: string): string | null {
@@ -15,9 +18,9 @@ export function getWhatsAppUrl(message: string): string | null {
 }
 
 export function productMessage(productName: string): string {
-  return `Halo Nona Rangkai, saya tertarik dengan ${productName}. Boleh minta informasi lebih lanjut?`;
+  return `Hello Nona Rangkai, I am interested in ${productName}. Could you tell me more?`;
 }
 
 export function projectMessage(projectTitle: string): string {
-  return `Halo Nona Rangkai, saya melihat project ${projectTitle} dan ingin membuat yang serupa. Boleh berdiskusi?`;
+  return `Hello Nona Rangkai, I saw your ${projectTitle} project and would like something similar. Could we discuss it?`;
 }

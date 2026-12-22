@@ -6,7 +6,7 @@ import { venues } from "@/data/venues";
 
 export const metadata: Metadata = {
   title: "Client",
-  description: "Venue tempat Nona Rangkai pernah menata dekorasi bunga, dari hotel dan restoran sampai kapel dan resort.",
+  description: "Venues where Nona Rangkai has set up floral decor, from hotels and restaurants to chapels and resorts.",
   alternates: { canonical: "/client" },
 };
 
@@ -21,10 +21,10 @@ export default function ClientPage() {
         as="h1"
         title={
           <>
-            Venue yang pernah <em>kami dekor.</em>
+            Venues we have <em>decorated.</em>
           </>
         }
-        description={`${venues.length} venue tempat Nona Rangkai pernah menata dekorasi bunga untuk pernikahan, pertunangan, dan perayaan.`}
+        description={`${venues.length} venues where Nona Rangkai has set up floral decor for weddings, engagements, and celebrations.`}
       />
       <ul className="mt-14 grid gap-x-10 border-t sm:grid-cols-2 lg:grid-cols-3">
         {venues.map((v) => (
@@ -34,7 +34,7 @@ export default function ClientPage() {
         ))}
       </ul>
       <Link href="/portfolio" className={`${buttonVariants({ variant: "outline" })} mt-12`}>
-        Lihat portfolio
+        View portfolio
       </Link>
     </div>
   );

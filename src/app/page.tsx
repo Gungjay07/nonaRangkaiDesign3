@@ -5,7 +5,6 @@ import { CtaSection } from "@/components/home/cta-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { PortfolioShowcase } from "@/components/home/portfolio-showcase";
 import { ProductEssentials } from "@/components/home/product-essentials";
-import { WhySection } from "@/components/home/why-section";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -22,10 +21,9 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <PortfolioShowcase />
       <ProductEssentials />
+      <PortfolioShowcase />
       <BrandIntro />
-      <WhySection />
       <ClientStrip />
       <CtaSection />
     </>

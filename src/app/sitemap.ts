@@ -5,10 +5,10 @@ import { site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
-  const staticRoutes = ["", "/katalog", "/portfolio", "/client", "/tentang-kami", "/kontak"];
+  const staticRoutes = ["", "/catalog", "/portfolio", "/client", "/brand-activations", "/about"];
   return [
     ...staticRoutes.map((path) => ({ url: `${base}${path}` })),
-    ...publishedProducts.map((p) => ({ url: `${base}/katalog/${p.slug}` })),
+    ...publishedProducts.map((p) => ({ url: `${base}/catalog/${p.slug}` })),
     ...publishedPortfolio.map((p) => ({ url: `${base}/portfolio/${p.slug}` })),
   ];
 }

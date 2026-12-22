@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { ContactTrigger } from "@/components/shared/contact-trigger";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { WhatsAppCTA } from "@/components/shared/whatsapp-cta";
@@ -23,21 +23,18 @@ export function CtaSection() {
           className="lg:col-span-7"
           title={
             <span id="cta-title">
-              Untuk hadiah, acara, atau kebutuhan perusahaan, <em>ceritakan kebutuhannya.</em>
+              For gifts, events, or company orders, <em>tell us what you need.</em>
             </span>
           }
-          description="Kami bantu memilihkan rangkaian yang sesuai lewat percakapan di WhatsApp."
+          description="We will help you choose the right arrangement in a WhatsApp chat."
         />
         <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
           <WhatsAppCTA message={site.whatsappGreeting} variant="inverse" size="lg">
-            Konsultasi via WhatsApp
+            Consult on WhatsApp
           </WhatsAppCTA>
-          <Link
-            href="/kontak"
-            className="inline-flex min-h-12 items-center justify-center border-b border-white/70 px-2 font-medium text-white hover:border-white"
-          >
-            Informasi kontak
-          </Link>
+          <ContactTrigger className="inline-flex min-h-12 items-center justify-center border-b border-white/70 px-2 font-medium text-white hover:border-white">
+            Contact details
+          </ContactTrigger>
         </div>
       </Reveal>
     </section>
