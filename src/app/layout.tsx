@@ -42,7 +42,7 @@ export const viewport: Viewport = { themeColor: "#26382d", viewportFit: "cover" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${gotu.variable} ${beVietnamPro.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${gotu.variable} ${beVietnamPro.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>

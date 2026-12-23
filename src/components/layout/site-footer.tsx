@@ -1,97 +1,70 @@
 import Link from "next/link";
-import { ContactTrigger } from "@/components/shared/contact-trigger";
-import { productCategories } from "@/data/products";
 import { site } from "@/data/site";
-import { formatPhone } from "@/lib/format";
-import { getWhatsAppNumber, getWhatsAppUrl } from "@/lib/whatsapp";
-import { BrandMark } from "./brand-mark";
 
-const linkClass = "inline-flex min-h-10 items-center text-sm hover:text-primary";
+const footerLinks = [
+  { href: "/", label: "Home" },
+  { href: "/catalog", label: "Everyday Flowers" },
+  { href: "/catalog?category=wedding-bouquet", label: "Wedding Bouquets" },
+  { href: "/portfolio", label: "Ruang & Decor" },
+  { href: "/brand-activations", label: "Brand Activation" },
+  { href: "/about", label: "About" },
+] as const;
 
-function Column({ title, children }: { title: string; children: React.ReactNode }) {
+function InstagramIcon() {
   return (
-    <div>
-      <h2 className="font-sans text-sm font-medium text-foreground">{title}</h2>
-      <div className="mt-4">{children}</div>
-    </div>
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-12" fill="none" stroke="currentColor" strokeWidth="2.2">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.4" />
+      <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
   );
 }
 
-/** Four plain columns, a quiet bottom row, and a small centred wordmark. */
+/** Light footer from the Canva template: Instagram, studio address, page links, and the studio line. */
 export function SiteFooter() {
-  const whatsapp = getWhatsAppUrl(site.whatsappGreeting);
-  const number = getWhatsAppNumber();
   return (
-    <footer className="theme-green mt-auto bg-background pb-[env(safe-area-inset-bottom)] text-foreground">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
-        <Column title="Help">
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Consultations and orders through{" "}
-            {whatsapp ? (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">
-                WhatsApp
-              </a>
-            ) : (
-              <span className="text-foreground">WhatsApp (number not set)</span>
-            )}
-            .
-          </p>
-          <ul className="mt-3 space-y-0.5 text-sm text-muted-foreground">
-            {number && whatsapp ? (
-              <li>
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-foreground hover:text-primary">
-                  {formatPhone(number)}
-                </a>
-              </li>
-            ) : null}
-            {site.email ? (
-              <li>
-                <a href={`mailto:${site.email}`} className="inline-flex min-h-10 items-center text-foreground hover:text-primary">
-                  {site.email}
-                </a>
-              </li>
-            ) : null}
-            {site.address ? <li className="py-1">{site.address}</li> : null}
-            {site.openingHours ? <li className="py-1">{site.openingHours}</li> : null}
-            <li><ContactTrigger className={linkClass}>Contact us</ContactTrigger></li>
-          </ul>
-        </Column>
-        <Column title="Catalogue">
-          <ul>
-            {productCategories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/catalog?category=${c.slug}`} className={linkClass}>{c.label}</Link>
+    <footer className="mt-auto border-t bg-background pb-[env(safe-area-inset-bottom)] text-foreground">
+      <div className="container-page flex flex-col gap-6 pt-12 pb-14 sm:flex-row sm:justify-between sm:gap-12 lg:pt-16 lg:pb-20">
+        <div>
+          {site.instagramUrl ? (
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${site.instagramHandle ?? ""}`.trim()}
+              className="-m-1 inline-flex p-1 text-primary transition-opacity hover:opacity-70"
+            >
+              <InstagramIcon />
+            </a>
+          ) : null}
+          {site.address ? (
+            <address className="mt-4 font-sans text-base leading-snug not-italic">
+              {site.address}
+              <br />
+              Studio Visit by Appointment Only
+            </address>
+          ) : null}
+        </div>
+        <nav aria-label="Footer">
+          <ul className="flex flex-col sm:items-end">
+            {footerLinks.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="inline-flex min-h-12 items-center font-display text-lg underline decoration-1 underline-offset-[5px] transition-colors hover:text-primary hover:decoration-2"
+                >
+                  {l.label}
+                </Link>
               </li>
             ))}
-            <li><Link href="/catalog" className={linkClass}>All arrangements</Link></li>
           </ul>
-        </Column>
-        <Column title="About Nona Rangkai">
-          <ul>
-            <li><Link href="/about" className={linkClass}>Our story</Link></li>
-            <li><Link href="/portfolio" className={linkClass}>Portfolio</Link></li>
-            <li><Link href="/client" className={linkClass}>Venues we have decorated</Link></li>
-          </ul>
-        </Column>
-        <Column title="Connect">
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-            See our latest work in the{" "}
-            <Link href="/portfolio" className="text-foreground underline underline-offset-4 hover:text-primary">portfolio</Link>.
-          </p>
-          {site.instagramUrl ? (
-            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-3`}>
-              Instagram {site.instagramHandle}
-            </a>
-          ) : site.instagramHandle ? (
-            <p className="mt-3 text-sm">Instagram {site.instagramHandle}</p>
-          ) : null}
-        </Column>
+        </nav>
       </div>
-      <div className="border-t">
-        <p className="container-page py-5 text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Nona Rangkai</p>
-      </div>
-      <div className="flex justify-center pb-8">
-        <BrandMark className="text-foreground" />
+      {/* Bottom room on phones so the floating scroll button does not sit on the studio line. */}
+      <div className="container-page pb-28 sm:pb-10">
+        <p className="font-display text-xl">
+          {site.name} Floral Studio {new Date().getFullYear()}
+        </p>
       </div>
     </footer>
   );

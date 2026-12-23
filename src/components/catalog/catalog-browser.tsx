@@ -2,9 +2,10 @@
 
 import { SlidersHorizontalIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { FilterTabs, useGridSwap } from "@/components/shared/filter-tabs";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import type { Product, ProductCategory } from "@/types";
@@ -57,14 +58,32 @@ function CatalogBrowserInner({ products, categories }: Props) {
   const validInitial = categories.some((c) => c.slug === initial) ? (initial as ProductCategory) : "all";
 
   const [query, setQuery] = useState("");
-  // Category lives in the URL (?category=), so links from the menu or home page always apply.
-  const category: CategoryFilter = validInitial;
+  // Category lives in the URL (?category=), so links from the menu or home page always apply. Local
+  // state mirrors it so a tab click swaps the grid at once instead of waiting for the URL update.
+  const [category, setCategory] = useState<CategoryFilter>(validInitial);
+  const [urlCategory, setUrlCategory] = useState<CategoryFilter>(validInitial);
+  if (urlCategory !== validInitial) {
+    setUrlCategory(validInitial);
+    setCategory(validInitial);
+  }
   const [sort, setSort] = useState<Sort>("recommended");
   // Arriving from the header search link opens the panel with the search field ready.
   const [open, setOpen] = useState(params.get("search") === "1");
 
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  const { leaving, swap } = useGridSwap(statusRef);
+
   function changeCategory(next: CategoryFilter) {
-    router.replace(next === "all" ? "/catalog" : `/catalog?category=${next}`, { scroll: false });
+    if (next === category) return;
+    // Native history update: useSearchParams follows it without a round trip to the server.
+    swap(() => {
+      setCategory(next);
+      window.history.replaceState(null, "", next === "all" ? "/catalog" : `/catalog?category=${next}`);
+    });
+  }
+
+  function changeSort(next: Sort) {
+    if (next !== sort) swap(() => setSort(next));
   }
 
   function reset() {
@@ -92,45 +111,32 @@ function CatalogBrowserInner({ products, categories }: Props) {
 
   return (
     <>
-      {/* Category chips, always visible and pinned under the header while scrolling. */}
-      <nav
-        aria-label="Catalogue categories"
-        className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-20 -mt-1 bg-background/95 lg:top-14"
-      >
-        <ul className="container-page flex gap-6 overflow-x-auto py-2 sm:gap-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {[{ slug: "all" as CategoryFilter, label: "All" }, ...categories].map((c) => {
-            const selected = category === c.slug;
-            return (
-              <li key={c.slug} className="shrink-0">
-                <button
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => changeCategory(c.slug)}
-                  className={cn(
-                    // Plain text tabs, no outline: the chosen one is underlined.
-                    "inline-flex min-h-11 items-center gap-1.5 bg-[linear-gradient(currentColor,currentColor)] bg-bottom-left bg-no-repeat text-sm whitespace-nowrap transition-[color,background-size,opacity] duration-300 active:opacity-70",
-                    selected ? "bg-[length:100%_1px] text-foreground" : "bg-[length:0%_1px] text-muted-foreground hover:bg-[length:100%_1px] hover:text-foreground",
-                  )}
-                >
-                  {c.label}
-                  <span className="text-xs text-muted-foreground">{countFor(c.slug)}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <FilterTabs
+        label="Catalogue categories"
+        value={category}
+        onChange={changeCategory}
+        options={[{ value: "all" as CategoryFilter, label: "All" }, ...categories.map((c) => ({ value: c.slug as CategoryFilter, label: c.label }))].map((o) => ({
+          ...o,
+          count: countFor(o.value),
+        }))}
+      />
 
-      <p role="status" className="container-page pt-4 pb-4 text-sm text-muted-foreground">
+      <p ref={statusRef} role="status" className="container-page scroll-mt-[calc(7.75rem+env(safe-area-inset-top))] pt-4 pb-4 text-sm text-muted-foreground lg:scroll-mt-[7.25rem]">
         {visible.length} {visible.length === 1 ? "arrangement" : "arrangements"}
         {category !== "all" ? ` · ${categoryLabel(category)}` : ""}
         {query.trim() ? ` · "${query.trim()}"` : ""}
       </p>
 
       {visible.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-x-3 gap-y-8 lg:gap-x-5 lg:gap-y-12 md:grid-cols-3 lg:grid-cols-4">
+        <ul
+          key={`${category}-${sort}`}
+          className={cn(
+            "grid grid-cols-2 gap-x-3 gap-y-8 transition-opacity duration-200 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-12",
+            leaving && "opacity-0",
+          )}
+        >
           {visible.map((p, i) => (
-            <li key={p.id}>
+            <li key={p.id} className="grid-item-in" style={{ animationDelay: `${Math.min(i, 11) * 55}ms` }}>
               <CatalogCard product={p} note={categoryLabel(p.category)} priority={i < 4} />
             </li>
           ))}
@@ -202,7 +208,7 @@ function CatalogBrowserInner({ products, categories }: Props) {
               <legend className="text-sm font-medium">Sort</legend>
               <div className="mt-1 divide-y">
                 {sorts.map((s) => (
-                  <Choice key={s.value} selected={sort === s.value} onClick={() => setSort(s.value)}>
+                  <Choice key={s.value} selected={sort === s.value} onClick={() => changeSort(s.value)}>
                     {s.label}
                   </Choice>
                 ))}

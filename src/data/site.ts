@@ -11,16 +11,15 @@ export const site = {
   ogImage: "/images/portfolio/pf-handbouquet.webp",
   whatsappGreeting: "Hello Nona Rangkai, I would like to ask about a flower arrangement.",
   /*
-    Real WhatsApp number and email from the owner. The Instagram handle is still text only (no link)
-    and the address is a district, not a street. TODO (owner): confirm Instagram, address, and hours.
+    Real WhatsApp number and email from the owner. Address from the owner's Canva template.
+    TODO (owner): confirm the Instagram account and opening hours.
   */
   /** Used when NEXT_PUBLIC_WHATSAPP_NUMBER is not set. */
   whatsappNumber: "6281315961633",
-  /** Real profile URL; leave undefined while the handle below is a dummy so no link is rendered. */
-  instagramUrl: undefined as string | undefined,
+  instagramUrl: "https://www.instagram.com/nonarangkai/" as string | undefined,
   instagramHandle: "@nonarangkai" as string | undefined,
   email: "nonarangkai@gmail.com" as string | undefined,
-  address: "South Jakarta" as string | undefined,
+  address: "Jl. Pati Unus No.6, Jakarta 12120" as string | undefined,
   openingHours: "Monday to Saturday, 9 am to 6 pm" as string | undefined,
 } as const;
 

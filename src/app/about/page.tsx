@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/shared/reveal";
 import { WhatsAppCTA } from "@/components/shared/whatsapp-cta";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { site } from "@/data/site";
 import { venues } from "@/data/venues";
 
@@ -41,11 +42,21 @@ function ChapterHead({ n, title, id }: { n: string; title: string; id: string })
 
 function Figure({ src, alt, caption, className }: { src: string; alt: string; caption?: string; className?: string }) {
   return (
-    <figure className={className}>
+    <figure className={cn("group", className)}>
       <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
-        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="photo-zoom object-cover" />
+        {/* A thin inner frame draws in on hover, like a mount around a print. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 scale-[1.03] border border-white/70 opacity-0 transition-[opacity,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 sm:inset-4"
+        />
       </div>
-      {caption ? <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption> : null}
+      {caption ? (
+        <figcaption className="mt-3 flex items-center text-sm text-muted-foreground transition-colors duration-500 group-hover:text-foreground">
+          <span aria-hidden="true" className="mr-3 h-px w-4 bg-current transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-10" />
+          {caption}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
@@ -61,7 +72,7 @@ export default function AboutPage() {
           fill
           priority
           sizes="100vw"
-          className="-z-20 object-cover"
+          className="photo-settle -z-20 object-cover"
         />
         {/* Scrim: keeps the white title above 4.5:1 on any part of the photo. */}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(41,37,34,0)_30%,rgba(41,37,34,0.82)_72%,rgba(41,37,34,0.9)_100%)]" />
@@ -153,13 +164,13 @@ export default function AboutPage() {
       </section>
 
       {/* Full-bleed pause */}
-      <div className="relative aspect-[4/5] sm:aspect-[21/9]">
+      <div className="group relative aspect-[4/5] overflow-hidden sm:aspect-[21/9]">
         <Image
           src="/images/hero/plataran-dharmawangsa-merah-hijau.webp"
           alt="Long table dressed in red and green flowers leading to a floral arch under crystal chandeliers"
           fill
           sizes="100vw"
-          className="object-cover"
+          className="photo-zoom photo-zoom-soft object-cover"
         />
       </div>
 
